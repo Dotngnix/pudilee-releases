@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="es-CL" class="js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PudiLee · Aprende a leer con Pudi</title>
+<meta name="description" content="PudiLee enseña a leer desde cero a niños de 4 a 8 años, en español de Chile, como un juego de aventuras por 9 islas. Sin publicidad, sin compras y sin recolección de datos.">
+<meta property="og:title" content="PudiLee · Aprende a leer con Pudi">
+<meta property="og:description" content="Una aventura por 9 islas para aprender a leer desde cero, en español de Chile. Sin publicidad ni compras.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cielo:#7EC8F2; --cielo-claro:#D6EEFB; --pasto:#7BC67E; --pasto-oscuro:#3F8E46; --sol:#FFC94D;
+    --coral:#FF7A6B; --coral-oscuro:#D9503F; --lavanda:#B79CF2; --canela:#C98B5A; --crema:#F6E2C8;
+    --tinta:#2E3A59; --papel:#FFF8EC; --blanco:#FFFFFF;
+    color-scheme: light;
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--papel); color:var(--tinta); font:17px/1.6 "Nunito",system-ui,sans-serif; overflow-x:hidden; }
+  h1,h2,h3 { font-family:"Nunito",sans-serif; font-weight:900; line-height:1.15; margin:0; }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 16px; }
+  .lee { font-family:"Andika",sans-serif; }
+
+  /* ---------- Hero ---------- */
+  .hero { position:relative; background:linear-gradient(180deg,var(--cielo) 0%,#A9DBF7 55%,var(--cielo-claro) 100%); padding:28px 0 150px; overflow:hidden; }
+  nav { display:flex; align-items:center; justify-content:space-between; gap:12px; position:relative; z-index:3; }
+  .logo { display:flex; align-items:center; gap:10px; font-weight:900; font-size:1.4rem; color:var(--tinta); text-decoration:none; }
+  .logo svg { width:44px; height:44px; background:var(--blanco); border-radius:50%; box-shadow:0 3px 0 rgba(46,58,89,.15); }
+  nav a.small { color:var(--tinta); font-weight:800; text-decoration:none; background:rgba(255,255,255,.7); padding:8px 16px; border-radius:999px; }
+  .sun { position:absolute; top:-60px; right:-60px; width:260px; height:260px; border-radius:50%; background:radial-gradient(circle,#FFE08A 0%,var(--sol) 60%,rgba(255,201,77,0) 72%); animation:glow 6s ease-in-out infinite; }
+  .cloud { position:absolute; background:var(--blanco); border-radius:999px; opacity:.9; animation:drift linear infinite; }
+  .cloud::before,.cloud::after { content:""; position:absolute; background:var(--blanco); border-radius:50%; }
+  .cloud::before { width:55%; height:160%; left:15%; bottom:20%; }
+  .cloud::after { width:40%; height:120%; right:12%; bottom:25%; }
+  .c1 { width:150px; height:40px; top:120px; left:-160px; animation-duration:55s; }
+  .c2 { width:100px; height:28px; top:220px; left:-120px; animation-duration:40s; animation-delay:-18s; }
+  .c3 { width:180px; height:46px; top:60px; left:-200px; animation-duration:70s; animation-delay:-40s; }
+  .hero-grid > *, .parents > *, .steps > *, .map > *, .features > * { min-width:0; }
+  .hero-grid { position:relative; z-index:2; display:grid; grid-template-columns:1.1fr .9fr; gap:32px; align-items:center; margin-top:48px; }
+  .hero h1 { font-size:clamp(2.4rem,6vw,4rem); letter-spacing:-.5px; }
+  .hero h1 .pop { color:var(--coral-oscuro); display:inline-block; animation:wiggle 3.5s ease-in-out infinite; transform-origin:50% 80%; }
+  .hero p.lead { font-size:1.2rem; margin:18px 0 26px; max-width:34ch; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:26px; }
+  .chip { background:var(--blanco); border-radius:999px; padding:6px 14px; font-weight:800; font-size:.92rem; box-shadow:0 3px 0 rgba(46,58,89,.12); }
+  .btns { display:flex; flex-wrap:wrap; gap:12px; }
+  .btn { display:inline-flex; align-items:center; gap:10px; min-height:56px; padding:0 26px; border-radius:999px; font-weight:900; font-size:1.05rem; text-decoration:none; transition:transform .15s; }
+  .btn:hover { transform:translateY(-2px); }
+  .btn:active { transform:translateY(2px); }
+  .btn-main { background:var(--coral); color:var(--blanco); box-shadow:0 6px 0 var(--coral-oscuro); }
+  .btn-alt { background:var(--blanco); color:var(--tinta); box-shadow:0 6px 0 rgba(46,58,89,.18); }
+  .note { font-size:.9rem; margin-top:14px; opacity:.85; }
+  .pudi-stage { position:relative; display:flex; justify-content:center; }
+  .pudi-big { width:min(360px,80vw); aspect-ratio:64/56; height:auto; filter:drop-shadow(0 18px 14px rgba(46,58,89,.18)); animation:bob 3.2s ease-in-out infinite; }
+  .bubble { position:absolute; z-index:2; top:2%; left:-10%; background:var(--blanco); border-radius:22px; padding:12px 18px; font-weight:800; box-shadow:0 5px 0 rgba(46,58,89,.12); animation:pop 4s ease-in-out infinite; }
+  .bubble::after { content:""; position:absolute; bottom:-12px; right:28px; border:8px solid transparent; border-top:12px solid var(--blanco); }
+  .floating-letter { position:absolute; font-family:"Andika",sans-serif; font-weight:700; font-size:2.6rem; color:var(--blanco); text-shadow:0 4px 0 rgba(46,58,89,.18); animation:float 5s ease-in-out infinite; }
+  .fl1 { top:58%; left:2%; color:var(--sol); }
+  .fl2 { top:12%; right:2%; color:var(--lavanda); animation-delay:-1.5s; }
+  .fl3 { bottom:4%; right:12%; color:var(--coral); animation-delay:-3s; }
+  .hills { position:absolute; left:0; right:0; bottom:-2px; z-index:1; }
+
+  /* ---------- Secciones ---------- */
+  section { padding:72px 0; }
+  .kicker { display:inline-block; background:var(--crema); color:var(--tinta); font-weight:900; font-size:.85rem; letter-spacing:.06em; text-transform:uppercase; padding:5px 12px; border-radius:999px; margin-bottom:12px; }
+  h2 { font-size:clamp(1.8rem,4vw,2.6rem); margin-bottom:14px; }
+  .sub { font-size:1.1rem; max-width:60ch; margin:0 0 36px; }
+  .grass { background:var(--pasto); color:var(--blanco); }
+  .grass .kicker { background:rgba(255,255,255,.22); color:var(--blanco); }
+
+  .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  .step { background:var(--blanco); border-radius:28px; padding:26px; box-shadow:0 8px 0 rgba(46,58,89,.08); position:relative; }
+  .step .num { width:48px; height:48px; border-radius:50%; display:grid; place-items:center; font-weight:900; font-size:1.3rem; color:var(--blanco); margin-bottom:14px; }
+  .step h3 { font-size:1.3rem; margin-bottom:8px; }
+  .step .demo { font-family:"Andika",sans-serif; font-size:1.7rem; font-weight:700; margin:12px 0 0; letter-spacing:.04em; }
+  .step .demo span { color:var(--coral-oscuro); }
+
+  /* Mapa de islas */
+  .map { position:relative; display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+  .island { position:relative; border-radius:34px 34px 28px 28px; padding:22px 20px 20px; color:var(--tinta); background:var(--blanco); box-shadow:0 8px 0 rgba(0,0,0,.12); transition:transform .2s; }
+  .island:hover { transform:translateY(-6px) rotate(-1deg); }
+  .island .top { height:92px; border-radius:24px; display:flex; align-items:center; justify-content:center; font-size:3rem; margin-bottom:14px; position:relative; overflow:hidden; }
+  .island .top::after { content:""; position:absolute; left:-10%; right:-10%; bottom:-30px; height:60px; border-radius:50%; background:rgba(255,255,255,.35); }
+  .island .n { position:absolute; z-index:2; top:30px; left:30px; background:var(--tinta); color:var(--blanco); font-weight:900; font-size:.85rem; border-radius:999px; padding:2px 10px; }
+  .island h3 { font-size:1.12rem; margin-bottom:4px; }
+  .island p { margin:0; font-size:.95rem; }
+  .island .g { font-size:.85rem; font-weight:800; opacity:.7; margin-top:8px; }
+
+  .features { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; }
+  .feat { background:var(--blanco); border-radius:24px; padding:22px; box-shadow:0 6px 0 rgba(46,58,89,.08); }
+  .feat .ico { font-size:2.2rem; }
+  .feat h3 { font-size:1.08rem; margin:8px 0 6px; }
+  .feat p { margin:0; font-size:.95rem; }
+
+  .parents { display:grid; grid-template-columns:1fr 1fr; gap:28px; align-items:center; }
+  .phone { background:var(--tinta); border-radius:36px; padding:14px; max-width:320px; margin:0 auto; box-shadow:0 18px 30px rgba(46,58,89,.25); transform:rotate(3deg); }
+  .screen { background:var(--papel); border-radius:26px; padding:18px; }
+  .screen .bar { display:flex; align-items:center; gap:10px; margin-bottom:14px; }
+  .screen .bar b { font-size:1.05rem; }
+  .card { background:var(--blanco); border-radius:18px; padding:14px; margin-bottom:10px; box-shadow:0 3px 0 rgba(46,58,89,.07); }
+  .card small { display:block; opacity:.7; font-weight:700; }
+  .meter { height:12px; background:var(--cielo-claro); border-radius:999px; overflow:hidden; margin-top:8px; }
+  .meter i { display:block; height:100%; background:var(--pasto); border-radius:999px; }
+  .letters { display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; font-family:"Andika",sans-serif; font-weight:700; }
+  .letters span { width:34px; height:34px; display:grid; place-items:center; border-radius:10px; background:var(--cielo-claro); }
+  .letters span.ok { background:var(--pasto); color:var(--blanco); }
+  .list { list-style:none; padding:0; margin:0; display:grid; gap:14px; }
+  .list li { display:flex; gap:14px; align-items:flex-start; background:var(--blanco); border-radius:20px; padding:16px; box-shadow:0 4px 0 rgba(46,58,89,.07); }
+  .list li .e { font-size:1.7rem; line-height:1; }
+  .list li b { display:block; }
+
+  .promise { background:var(--tinta); color:var(--blanco); border-radius:36px; padding:44px 32px; display:grid; grid-template-columns:auto 1fr; gap:28px; align-items:center; }
+  .promise .shield { font-size:4.5rem; }
+  .promise h2 { color:var(--blanco); }
+  .nolist { display:flex; flex-wrap:wrap; gap:10px; margin:18px 0 0; padding:0; list-style:none; }
+  .nolist li { background:rgba(255,255,255,.12); border-radius:999px; padding:8px 16px; font-weight:800; }
+  .promise a { color:var(--sol); font-weight:800; }
+
+  .cta { text-align:center; }
+  .cta .pudi-small { width:130px; height:114px; animation:bob 3s ease-in-out infinite; }
+
+  footer { background:var(--pasto-oscuro); color:var(--blanco); padding:34px 0; font-size:.95rem; }
+  footer .wrap { display:flex; flex-wrap:wrap; justify-content:space-between; gap:16px; align-items:center; }
+  footer a { color:var(--blanco); font-weight:800; }
+
+  .js .reveal { opacity:0; transform:translateY(26px); transition:opacity .6s ease, transform .6s ease; }
+  .js .reveal.in { opacity:1; transform:none; }
+
+  @keyframes bob { 0%,100% { transform:translateY(0) } 50% { transform:translateY(-14px) } }
+  @keyframes float { 0%,100% { transform:translateY(0) rotate(-6deg) } 50% { transform:translateY(-18px) rotate(6deg) } }
+  @keyframes drift { from { transform:translateX(0) } to { transform:translateX(calc(100vw + 400px)) } }
+  @keyframes glow { 0%,100% { transform:scale(1) } 50% { transform:scale(1.06) } }
+  @keyframes wiggle { 0%,80%,100% { transform:rotate(0) } 85% { transform:rotate(-8deg) } 90% { transform:rotate(8deg) } 95% { transform:rotate(-4deg) } }
+  @keyframes pop { 0%,100% { transform:scale(1) } 50% { transform:scale(1.05) } }
+  @media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation:none !important; transition:none !important; } .reveal { opacity:1; transform:none; } }
+
+  @media (max-width:900px) {
+    .hero-grid,.parents { grid-template-columns:1fr; }
+    .pudi-stage { order:-1; }
+    .features { grid-template-columns:repeat(2,1fr); }
+    .map { grid-template-columns:repeat(2,1fr); }
+    .steps { grid-template-columns:1fr; }
+  }
+  @media (max-width:560px) {
+    .map,.features { grid-template-columns:1fr; }
+    .promise { grid-template-columns:1fr; text-align:center; padding:32px 20px; }
+    .nolist { justify-content:center; }
+    .hero { padding-bottom:110px; }
+    .bubble { left:0; font-size:.9rem; }
+    .pudi-big { width:220px; }
+    .hero-grid { margin-top:24px; gap:16px; }
+    nav a.small { display:none; }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="pudi" viewBox="22 26 64 56">
+      <path fill="#C98B5A" d="M24,36 C26,28 36,28 40,34 C36,40 28,42 24,36z"/>
+      <path fill="#C98B5A" d="M84,36 C82,28 72,28 68,34 C72,40 80,42 84,36z"/>
+      <path fill="#F6E2C8" d="M28,35.5 C30,31 35,31 37,34 C35,37 31,38 28,35.5z"/>
+      <path fill="#F6E2C8" d="M80,35.5 C78,31 73,31 71,34 C73,37 77,38 80,35.5z"/>
+      <path fill="#C98B5A" d="M54,32 C70,32 76,44 76,56 C76,70 66,78 54,78 C42,78 32,70 32,56 C32,44 38,32 54,32z"/>
+      <circle cx="49" cy="36.5" r="1.4" fill="#F6E2C8"/><circle cx="54" cy="35" r="1.4" fill="#F6E2C8"/><circle cx="59" cy="36.5" r="1.4" fill="#F6E2C8"/>
+      <ellipse cx="40.5" cy="62" rx="4" ry="2.6" fill="#FF7A6B" opacity=".35"/><ellipse cx="67.5" cy="62" rx="4" ry="2.6" fill="#FF7A6B" opacity=".35"/>
+      <path fill="#F6E2C8" d="M54,58 C62,58 66,63 66,67 C66,72 60,75 54,75 C48,75 42,72 42,67 C42,63 46,58 54,58z"/>
+      <ellipse cx="46" cy="52" rx="4" ry="4.5" fill="#2E3A59"/><ellipse cx="62" cy="52" rx="4" ry="4.5" fill="#2E3A59"/>
+      <circle cx="47.5" cy="50.3" r="1.3" fill="#fff"/><circle cx="63.5" cy="50.3" r="1.3" fill="#fff"/>
+      <ellipse cx="54" cy="61" rx="3.5" ry="2.3" fill="#3F2B1F"/>
+      <path d="M50,68 Q54,71 58,68" stroke="#2E3A59" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="hero">
+  <div class="sun"></div>
+  <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
+  <div class="wrap">
+    <nav>
+      <a class="logo" href="#"><svg><use href="#pudi" width="100%" height="100%"/></svg>PudiLee</a>
+      <a class="small" href="#islas">Las 9 islas</a>
+    </nav>
+    <div class="hero-grid">
+      <div>
+        <h1>¡Aprende a leer con <span class="pop">Pudi</span>!</h1>
+        <p class="lead">Una aventura por 9 islas mágicas donde tu hijo o hija aprende a leer <b>desde cero</b>, en <b>español de Chile</b>, jugando unos minutos al día.</p>
+        <div class="chips">
+          <span class="chip">👧 4 a 8 años</span>
+          <span class="chip">🗣️ Español de Chile</span>
+          <span class="chip">📴 Funciona sin internet</span>
+          <span class="chip">🚫 Sin publicidad ni compras</span>
+        </div>
+        <div class="btns">
+          <a class="btn btn-main" href="https://github.com/CamiloFerreira/pudilee-releases/releases/latest">⬇️ Descargar para Android</a>
+          <a class="btn btn-alt" href="#como">¿Cómo funciona?</a>
+        </div>
+        <p class="note">Muy pronto en Google Play. Mientras, puedes instalar el APK oficial firmado.</p>
+      </div>
+      <div class="pudi-stage">
+        <div class="bubble">¡Hola! Soy Pudi 👋</div>
+        <span class="floating-letter fl1">a</span>
+        <span class="floating-letter fl2">m</span>
+        <span class="floating-letter fl3">sol</span>
+        <svg class="pudi-big" role="img" aria-label="Pudi, la pudú"><use href="#pudi" width="100%" height="100%"/></svg>
+      </div>
+    </div>
+  </div>
+  <svg class="hills" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#9ED89F" d="M0,80 C240,20 420,120 720,70 C1000,25 1220,110 1440,60 L1440,140 L0,140z"/>
+    <path fill="#7BC67E" d="M0,110 C300,60 520,140 820,100 C1100,65 1280,125 1440,95 L1440,140 L0,140z"/>
+  </svg>
+</header>
+
+<section class="grass" style="padding-top:40px">
+  <div class="wrap reveal">
+    <span class="kicker">¿Quién es Pudi?</span>
+    <h2>Una pudú chilena que acompaña a tu hijo en cada letra</h2>
+    <p class="sub" style="margin-bottom:0">El pudú es el ciervo más pequeño del mundo y vive en los bosques del sur de Chile. Pudi habla, explica y celebra: <b>la pantalla del niño no tiene instrucciones escritas</b>. Todo es voz, dibujos y demostraciones, para que pueda jugar solo aunque todavía no sepa leer.</p>
+  </div>
+</section>
+
+<section id="como">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="kicker">El método</span>
+      <h2>Primero el sonido, después la letra, luego la palabra</h2>
+      <p class="sub">PudiLee usa un método <b>fónico-silábico</b>, como en muchas escuelas de Chile. Cada palabra que el niño lee está formada solo por letras que ya aprendió: nunca se encuentra con algo que no puede leer.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="num" style="background:var(--lavanda)">1</div>
+        <h3>Escuchar los sonidos</h3>
+        <p>Juegos para separar palabras en sílabas y descubrir con qué sonido empiezan, antes de ver una sola letra.</p>
+        <p class="demo">sol · <span>s</span>ss…</p>
+      </div>
+      <div class="step reveal">
+        <div class="num" style="background:var(--sol)">2</div>
+        <h3>Conocer cada letra</h3>
+        <p>Cada letra se aprende por su sonido (la M suena "mmm"), se traza con el dedo y se une con las vocales.</p>
+        <p class="demo"><span>m</span> + a = ma</p>
+      </div>
+      <div class="step reveal">
+        <div class="num" style="background:var(--coral)">3</div>
+        <h3>Leer de verdad</h3>
+        <p>De las sílabas a las palabras, de las palabras a las oraciones y de las oraciones a cuentos con preguntas.</p>
+        <p class="demo">mi <span>mamá</span> me ama</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="islas" style="background:var(--cielo-claro)">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="kicker">El mapa</span>
+      <h2>9 islas, 65 aventuras</h2>
+      <p class="sub">Cada isla tiene un guardián de la fauna chilena que propone un desafío final. Al superarlo, la isla recupera su color y se abre la siguiente.</p>
+    </div>
+    <div class="map">
+      <div class="island reveal"><span class="n">1</span><div class="top" style="background:#C9B6F7">🦜</div><h3>Isla de los Sonidos</h3><p>Rimas, sílabas y primeros sonidos.</p><div class="g">Guardián: loro tricahue</div></div>
+      <div class="island reveal"><span class="n">2</span><div class="top" style="background:#FFE08A">🐧</div><h3>Isla de las Vocales</h3><p>A, E, I, O, U: sonido, forma y trazado.</p><div class="g">Guardián: pingüino de Humboldt</div></div>
+      <div class="island reveal"><span class="n">3</span><div class="top" style="background:#9ED89F">🦊</div><h3>Bosque de las Primeras Palabras</h3><p>M, L, S, P y las primeras palabras.</p><div class="g">Guardián: zorro culpeo</div></div>
+      <div class="island reveal"><span class="n">4</span><div class="top" style="background:#9FD6F5">🦦</div><h3>Río de los Sonidos Fuertes</h3><p>T, N, D, F y sus contrastes.</p><div class="g">Guardián: chungungo</div></div>
+      <div class="island reveal"><span class="n">5</span><div class="top" style="background:#D9C7B4">🦅</div><h3>Montaña de las Letras Amigas</h3><p>R, RR, C, B, V, G, J y adivinanzas.</p><div class="g">Guardián: cóndor</div></div>
+      <div class="island reveal"><span class="n">6</span><div class="top" style="background:#FFB2A6">🌋</div><h3>Volcán de las Letras Especiales</h3><p>LL, Y, CH, Ñ, H, QU, GU y el abecedario.</p><div class="g">Guardián: puma</div></div>
+      <div class="island reveal"><span class="n">7</span><div class="top" style="background:#CBB8A0">🐭</div><h3>Cueva de las Sílabas Gigantes</h3><p>Sílabas inversas, trabadas y diptongos.</p><div class="g">Guardián: degú</div></div>
+      <div class="island reveal"><span class="n">8</span><div class="top" style="background:#B5C7F2">🏙️</div><h3>Ciudad de las Oraciones</h3><p>Leer frases y entender lo que dicen.</p><div class="g">Guardián: gato colocolo</div></div>
+      <div class="island reveal"><span class="n">9</span><div class="top" style="background:#E2C6F2">🏰</div><h3>Castillo de los Cuentos</h3><p>Cuentos cortos con preguntas.</p><div class="g">Guardián: búho chuncho</div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="reveal">
+      <span class="kicker">Hecho para niños</span>
+      <h2>Aprender sin frustrarse</h2>
+      <p class="sub">PudiLee se adapta a cada niño: repasa lo que le cuesta, avanza cuando está listo y celebra cada logro.</p>
+    </div>
+    <div class="features">
+      <div class="feat reveal"><div class="ico">🧠</div><h3>Se adapta solo</h3><p>Un motor de aprendizaje repasa en días distintos y detecta qué letras confunde.</p></div>
+      <div class="feat reveal"><div class="ico">✍️</div><h3>Trazado con el dedo</h3><p>Escribe las letras siguiendo a Pudi, paso a paso.</p></div>
+      <div class="feat reveal"><div class="ico">🏠</div><h3>Mi Casita</h3><p>Una mascota que crece y una casita que se decora al completar islas.</p></div>
+      <div class="feat reveal"><div class="ico">💛</div><h3>Sin castigos</h3><p>Equivocarse es parte del juego: Pudi ayuda, nunca resta puntos.</p></div>
+      <div class="feat reveal"><div class="ico">👆</div><h3>Botones grandes</h3><p>Pensados para dedos pequeños, en teléfono o tablet, vertical u horizontal.</p></div>
+      <div class="feat reveal"><div class="ico">⏱️</div><h3>Ratos cortos</h3><p>Rondas de 4 a 6 minutos y descansos sugeridos por Pudi.</p></div>
+      <div class="feat reveal"><div class="ico">👨‍👩‍👧</div><h3>Varios niños</h3><p>Un perfil para cada hijo, cada uno con su propio avance.</p></div>
+      <div class="feat reveal"><div class="ico">📴</div><h3>Sin internet</h3><p>Todo funciona sin conexión, ideal para viajes o la micro.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--crema)">
+  <div class="wrap parents">
+    <div class="reveal">
+      <span class="kicker">Para mamás, papás y profes</span>
+      <h2>Mira cómo avanza, sin adivinar</h2>
+      <ul class="list">
+        <li><span class="e">📊</span><div><b>Panel de adultos</b>Letras dominadas, minutos de juego, palabras leídas y una idea para practicar en casa.</div></li>
+        <li><span class="e">☀️</span><div><b>Rutina diaria</b>Una misión corta al día y un aviso de Pudi a la hora que elijas.</div></li>
+        <li><span class="e">🎁</span><div><b>Premios reales</b>Tú decides los premios (una salida, un cuento) y cuántos puntos valen.</div></li>
+        <li><span class="e">📱</span><div><b>App PudiLee Padres</b>Sigue el avance desde tu teléfono a través de <i>tu</i> Dropbox, si lo activas.</div></li>
+      </ul>
+    </div>
+    <div class="reveal">
+      <div class="phone">
+        <div class="screen">
+          <div class="bar"><svg width="34" height="34" style="background:#fff;border-radius:50%"><use href="#pudi" width="100%" height="100%"/></svg><b>Progreso de Sofi</b></div>
+          <div class="card"><small>Isla actual</small><b>🦊 Bosque de las Primeras Palabras</b><div class="meter"><i style="width:62%"></i></div></div>
+          <div class="card"><small>Letras</small><div class="letters"><span class="ok">a</span><span class="ok">e</span><span class="ok">i</span><span class="ok">o</span><span class="ok">u</span><span class="ok">m</span><span class="ok">l</span><span>s</span><span>p</span></div></div>
+          <div class="card"><small>Esta semana</small><b>⭐ 34 estrellas · 48 min</b></div>
+        </div>
+      </div>
+      <p class="note" style="text-align:center">Ejemplo ilustrativo del panel de adultos.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="promise reveal">
+      <div class="shield">🛡️</div>
+      <div>
+        <h2>Tu familia, tus datos</h2>
+        <p>El progreso se guarda en el equipo donde juega el niño. No tenemos servidores y no recibimos ningún dato de tu familia.</p>
+        <ul class="nolist">
+          <li>🚫 Publicidad</li><li>🚫 Compras</li><li>🚫 Rachas</li><li>🚫 Cajas sorpresa</li><li>🚫 Analítica</li><li>🚫 Cuentas</li>
+        </ul>
+        <p style="margin-bottom:0">Lee la <a href="privacidad.html">política de privacidad</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap reveal">
+    <svg class="pudi-small" aria-hidden="true"><use href="#pudi" width="100%" height="100%"/></svg>
+    <h2>¿Listos para la aventura?</h2>
+    <p class="sub" style="margin:10px auto 26px">Instala PudiLee y deja que Pudi presente la primera isla.</p>
+    <div class="btns" style="justify-content:center">
+      <a class="btn btn-main" href="https://github.com/CamiloFerreira/pudilee-releases/releases/latest">⬇️ Descargar para Android</a>
+    </div>
+    <p class="note">Android 8.0 o superior · Muy pronto en Google Play</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>🦌 PudiLee · Hecho en Chile con cariño</span>
+    <span><a href="privacidad.html">Privacidad</a> · <a href="mailto:dotnginx1@gmail.com">Contacto</a></span>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var els = document.querySelectorAll('.reveal');
+    // Respaldo: si el navegador no avisa del scroll (capturas, lectores), se muestra todo igual.
+    setTimeout(function () { els.forEach(function (e) { e.classList.add('in'); }); }, 1500);
+    if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    els.forEach(function (e) { io.observe(e); });
+  })();
+</script>
+</body>
+</html>
